@@ -1,0 +1,55 @@
+# LongSpec Speculative Decoding Inference Configuration
+# ====================================================
+# This file defines default parameters for running speculative decoding inference
+# with LongSpec GLIDE draft models.
+
+# Model configuration
+model:
+  # Supported model names: vicuna7b, vicuna13b, longchat7b, longchat13b, llama8b, qwq
+  name: "vicuna7b"
+  dtype: "float16"  # Model precision
+
+# Generation parameters
+generation:
+  # Inference method: vanilla, seq, tree
+  # - vanilla: Standard autoregressive decoding (baseline)
+  # - seq: Sequential speculative decoding with GLIDE draft model
+  # - tree: Tree-structured speculative decoding (recommended, highest throughput)
+  method: "tree"
+
+  # Maximum number of tokens to generate
+  max_gen_len: 1024
+
+  # Sampling temperature (0.0 = greedy decoding)
+  temperature: 0.0
+
+  # Sequential method: number of draft tokens per step
+  gamma: 4
+
+  # Tree method: branching factors per tree level
+  # Each entry specifies how many candidates to expand at that depth
+  tree_shape: [4, 16, 16, 16, 16]
+
+# Benchmark-specific settings
+benchmark:
+  # LongBench task to run
+  # Options: gov_report, qmsum, multi_news, lcc, repobench-p
+  task: "lcc"
+
+  # Path to LongBench data directory containing {task}.jsonl files
+  data_path_prefix: "./data/long-bench"
+
+  # Number of samples to test (0 = all available)
+  test_length: 0
+
+# AIME benchmark settings (for QwQ model)
+aime:
+  # Problem ID range
+  id_min: 60
+  id_max: 60
+  max_gen_len: 200
+
+# Output settings
+output:
+  # Directory for benchmark results
+  results_dir: "./results"
